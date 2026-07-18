@@ -1,0 +1,65 @@
+CALCULADORA DE METRAGEM LINEAR DE ARTES
+=========================================
+
+O QUE O PROGRAMA FAZ
+---------------------
+Le arquivos PDF de arte (sublimacao/estamparia), mede o tamanho real de
+cada pagina, calcula quantos metros lineares o arquivo consome (usando a
+maior dimensao da pagina como comprimento) e multiplica pelo valor do
+metro linear que voce informar (padrao R$ 7,00). No final, gera um PDF
+com uma tabela mostrando a metragem e o valor de cada arquivo, alem do
+total geral.
+
+COMO GERAR O EXECUTAVEL (.exe) - PASSO A PASSO
+------------------------------------------------
+1. Extraia todos os arquivos deste zip em uma pasta no seu computador.
+2. Se ainda nao tiver Python instalado, baixe em
+   https://www.python.org/downloads/ e instale marcando a opcao
+   "Add python.exe to PATH".
+3. Na pasta extraida, de duplo-clique em "gerar_executavel.bat".
+   Ele vai instalar as bibliotecas necessarias e criar o arquivo
+   "CalculadoraDeArtes.exe" automaticamente (isso so precisa ser feito
+   uma vez).
+4. Pronto! Agora e so usar o "CalculadoraDeArtes.exe" sempre que quiser
+   (nao precisa mais do Python nem de internet).
+
+Obs.: um .exe so pode ser gerado em um computador Windows (o PyInstaller
+nao permite criar o .exe a partir de outro sistema operacional). Por isso
+o passo 3 acima e necessario - ele roda so uma vez e cria o programa
+pronto para todos os usos seguintes.
+
+COMO USAR O PROGRAMA
+----------------------
+1. Abra o CalculadoraDeArtes.exe.
+2. Clique em "Selecionar PDFs..." (ou "Selecionar pasta...") e escolha
+   as artes que deseja calcular.
+3. Confira/ajuste o valor do metro linear (padrao R$ 7,00).
+4. Clique em "Calcular e gerar PDF" e escolha onde salvar o relatorio.
+5. O relatorio em PDF sera criado com a metragem e o valor de cada
+   arquivo, e o total geral no final.
+
+USO ALTERNATIVO (linha de comando, sem interface grafica)
+-------------------------------------------------------------
+python main.py arte1.pdf arte2.pdf --preco 7.00 --saida relatorio.pdf
+
+ARQUIVOS INCLUSOS
+--------------------
+main.py                 - codigo-fonte completo do programa
+requirements.txt        - bibliotecas necessarias
+gerar_executavel.bat    - gera o CalculadoraDeArtes.exe (rodar 1x)
+LEIA-ME.txt             - este arquivo
+
+SE DER ERRO AO GERAR O EXECUTAVEL
+------------------------------------
+Erro "EndUpdateResourceW... area de dados transferida e muito pequena":
+isso e um problema comum de antivirus/Windows Defender bloqueando o
+PyInstaller enquanto ele grava o .exe (ou de uma instalacao antiga do
+pywin32). A versao atual do gerar_executavel.bat ja tenta corrigir isso
+sozinha, mas se persistir:
+  1. Adicione a pasta do programa como excecao no antivirus/Windows
+     Defender (Seguranca do Windows > Protecao contra virus e ameacas >
+     Gerenciar configuracoes > Adicionar ou remover exclusoes).
+  2. Clique com o botao direito em gerar_executavel.bat e escolha
+     "Executar como administrador".
+  3. Apague as pastas "build" e "dist" (se existirem) dentro da pasta do
+     programa e rode o gerar_executavel.bat novamente.
